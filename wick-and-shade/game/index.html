@@ -29,7 +29,7 @@
 const cv = document.getElementById('game'), ctx = cv.getContext('2d');
 const FONT_D = '"Fraunces", Georgia, serif', FONT_B = '"Lora", Georgia, serif';
 for (const f of ['400 20px Fraunces', 'italic 400 20px Fraunces', 'bold 20px Fraunces', 'italic bold 20px Fraunces', '20px Lora', 'italic 20px Lora', 'bold 20px Lora']) try { document.fonts.load(f); } catch (e) {}
-const GAME_VERSION = '1.0.93'; // keep in step with package.json
+const GAME_VERSION = '1.0.94'; // keep in step with package.json
 const W = 1280, H = 800, T = 40, COLS = 32, ROWS = 20, RL = 400, TAU = Math.PI * 2;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -4645,6 +4645,40 @@ const LEVELS = [
       [170, "You don't have to go together. One of you on this swing, the other on the next."],
     ],
     outro: "Through before the curfew. The narrator would like to point out that curfews are for other people.",
+  },
+  { name: "Last Toll", sub: "Right to left this time, and the bell is in a hurry.", ambient: 0.55, cont: true, swing: { reach: 3.5, period: 3.3 },
+    map: [
+      '################################',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#...........#######............#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............G...............#',
+      '#....o................SW.......#',
+      '##########################.....#',
+      '#.EP...........................#',
+      '####xxxx=============xxxxx######',
+      '####......................######',
+      '####^^^^^^^^^^^^^^^^^^^^^^######',
+      '################################',
+    ],
+    intro: [
+      "The top of the Bell Tower. The same crawlway, the other way round, and the bell swinging faster than ever.",
+      "The door at the far end is teal again, and its sun-eye only sees the lantern on the swing toward it.",
+    ],
+    hints: [
+      [40, "Wick, hang the lantern on the swinging hook. Then down the shaft on the right, both of you."],
+      [100, "Cross the dark glass by the shaft while the lantern swings left. Leave the gold glass while it swings right."],
+      [170, "Wait right against the door. It opens as the lantern swings left, a moment before the floor by the door goes. One at a time is fine."],
+    ],
+    outro: "The last toll. The bell has stopped, the lantern has stopped, and the narrator has finally stopped feeling seasick.",
   },
   { name: 'The Last Door', sub: 'Light, shadow, and an uncomfortable amount of teamwork.', ambient: 0.6,
     map: [
