@@ -29,7 +29,7 @@
 const cv = document.getElementById('game'), ctx = cv.getContext('2d');
 const FONT_D = '"Fraunces", Georgia, serif', FONT_B = '"Lora", Georgia, serif';
 for (const f of ['400 20px Fraunces', 'italic 400 20px Fraunces', 'bold 20px Fraunces', 'italic bold 20px Fraunces', '20px Lora', 'italic 20px Lora', 'bold 20px Lora']) try { document.fonts.load(f); } catch (e) {}
-const GAME_VERSION = '1.0.94'; // keep in step with package.json
+const GAME_VERSION = '1.0.95'; // keep in step with package.json
 const W = 1280, H = 800, T = 40, COLS = 32, ROWS = 20, RL = 400, TAU = Math.PI * 2;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -6004,6 +6004,41 @@ const LEVELS = [
     ],
     outro: "Shade surfed the tide. The narrator has asked for a go. The narrator has been told no.",
   },
+  { name: "Pendulum", sub: "Send the light across on the swing. Meet it on the other side.", ambient: 0.55, challenge: true, unlockAt: 118, swing: { reach: 2.5, period: 3.4 },
+    map: [
+      '################################',
+      '#.............v.........P.....o#',
+      '#.............v.........P......#',
+      '#.............v.........P......#',
+      '#.............vG........P......#',
+      '#.....WS.q....v.........P...E..#',
+      '#...##########v...##############',
+      '#...##########v...##############',
+      '#...##########v..###############',
+      '#...##########v...##############',
+      '#...##########v...##############',
+      '#...##########v#..##############',
+      '#...##########v...##############',
+      '#...##########v...##############',
+      '#...##########v..###############',
+      '#........Q.....................#',
+      '#........Q.....................#',
+      '######xxxxxxxxxxxxxxxxx#########',
+      '######^^^^^^^^^^^^^^^^^#########',
+      '################################',
+    ],
+    intro: [
+      "A pendulum over an ink curtain. Wick can't get through the curtain, and nor can a thrown lantern. The swing doesn't care.",
+      "The sun-eye is far off on the right. The way round for Wick is underneath, over dark glass, through a pink door.",
+    ],
+    hints: [
+      [40, "Shade, stand on the pink plate. Wick, hang the lantern on the hook when it swings left, then go down and round underneath. Don't take the lantern into the dark."],
+      [110, "Wick, climb up on the right and catch the lantern when it swings over to you. Shade, through the curtain and up after him."],
+      [180, "Carry the lantern to the teal door. The sun-eye sees it and the door opens."],
+    ],
+    outro: "The lantern went over, Wick went under, and they met in the middle. Well, on the right. Close enough.",
+  },
+
 ];
 // Story chapters can span several rooms: a level with cont:true continues the chapter before it.
 // Challenge levels (challenge:true) live after the story and have their own menu.
