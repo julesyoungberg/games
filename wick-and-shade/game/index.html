@@ -29,7 +29,7 @@
 const cv = document.getElementById('game'), ctx = cv.getContext('2d');
 const FONT_D = '"Fraunces", Georgia, serif', FONT_B = '"Lora", Georgia, serif';
 for (const f of ['400 20px Fraunces', 'italic 400 20px Fraunces', 'bold 20px Fraunces', 'italic bold 20px Fraunces', '20px Lora', 'italic 20px Lora', 'bold 20px Lora']) try { document.fonts.load(f); } catch (e) {}
-const GAME_VERSION = '1.0.96'; // keep in step with package.json
+const GAME_VERSION = '1.0.97'; // keep in step with package.json
 const W = 1280, H = 800, T = 40, COLS = 32, ROWS = 20, RL = 400, TAU = Math.PI * 2;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -4715,6 +4715,40 @@ const LEVELS = [
       [170, "Stand on each stone only while it is there. Jump to the next one as it appears, and keep going with the swing."],
     ],
     outro: "Nobody fell. The narrator has decided this counts as a standing ovation, and is standing.",
+  },
+  { name: "High Wire", sub: "Back the other way, and the door only looks one way.", ambient: 0.55, cont: true, swing: { reach: 3.5, period: 4 },
+    map: [
+      '################################',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............G...............#',
+      '#.........................SW...#',
+      '#.......^^^^^^^^^^###########..#',
+      '##################.............#',
+      '#...o..........................#',
+      '#......P.......................#',
+      '#......P.......................#',
+      '#......P.......................#',
+      '#.E....P.......................#',
+      '########...==..xx..==..#########',
+      '#..............................#',
+      '#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^#',
+      '################################',
+    ],
+    intro: [
+      "Back across the ring the other way. Same trapeze, same stones, and a teal door at the far end.",
+      "The sun-eye over the door only sees the lantern at the very end of its swing toward it. Which is not when the stones are there. Mostly.",
+    ],
+    hints: [
+      [40, "Wick, hang the lantern on the trapeze hook from the end of the ledge, then both of you down the hole on the right."],
+      [100, "Cross the stones like before, right to left. From the last gold stone, jump for the door as the lantern swings toward it."],
+      [170, "The door opens when the lantern reaches the left end of its swing. Leave the last stone just before then, and you land as it opens."],
+    ],
+    outro: "Through the door without touching a single thorn. The narrator applauded. Alone. In an empty tent. It was still worth it.",
   },
   { name: 'The Last Door', sub: 'Light, shadow, and an uncomfortable amount of teamwork.', ambient: 0.6,
     map: [
