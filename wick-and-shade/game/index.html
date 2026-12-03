@@ -29,7 +29,7 @@
 const cv = document.getElementById('game'), ctx = cv.getContext('2d');
 const FONT_D = '"Fraunces", Georgia, serif', FONT_B = '"Lora", Georgia, serif';
 for (const f of ['400 20px Fraunces', 'italic 400 20px Fraunces', 'bold 20px Fraunces', 'italic bold 20px Fraunces', '20px Lora', 'italic 20px Lora', 'bold 20px Lora']) try { document.fonts.load(f); } catch (e) {}
-const GAME_VERSION = '1.0.97'; // keep in step with package.json
+const GAME_VERSION = '1.0.98'; // keep in step with package.json
 const W = 1280, H = 800, T = 40, COLS = 32, ROWS = 20, RL = 400, TAU = Math.PI * 2;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -4749,6 +4749,40 @@ const LEVELS = [
       [170, "The door opens when the lantern reaches the left end of its swing. Leave the last stone just before then, and you land as it opens."],
     ],
     outro: "Through the door without touching a single thorn. The narrator applauded. Alone. In an empty tent. It was still worth it.",
+  },
+  { name: "Ringmaster", sub: "One foot on each stone, and the door at the end is watching.", ambient: 0.55, cont: true, swing: { reach: 3.5, period: 3.6 },
+    map: [
+      '################################',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#...............G..............#',
+      '#...WS.........................#',
+      '#..###########^^^^^^^^^^^^^^^^^#',
+      '#.............##################',
+      '#..........................o...#',
+      '#......................P.......#',
+      '#......................P.......#',
+      '#......................P.......#',
+      '#......................P.....E.#',
+      '#########...=...x..=...#########',
+      '#..............................#',
+      '#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^#',
+      '################################',
+    ],
+    intro: [
+      "The centre ring. The trapeze swings faster here, the stones are one foot wide, and the door at the end has a sun-eye of its own.",
+      "The narrator has been asked to remind everyone that there is still no net.",
+    ],
+    hints: [
+      [40, "Wick, hang the lantern on the trapeze hook from the end of the ledge, then both of you down the hole on the left."],
+      [100, "One stone at a time. Gold is there when the light is close, dark when it is far. Land in the middle of each one."],
+      [170, "The door opens when the lantern reaches the right end of its swing. Jump from the last gold stone just before that, and land as it opens."],
+    ],
+    outro: "The Big Top is quiet again. Two small performers, no net, no fuss. The narrator would like it noted that this was the hardest thing anyone has done in a tent.",
   },
   { name: 'The Last Door', sub: 'Light, shadow, and an uncomfortable amount of teamwork.', ambient: 0.6,
     map: [
