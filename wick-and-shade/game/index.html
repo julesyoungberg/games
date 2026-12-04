@@ -29,7 +29,7 @@
 const cv = document.getElementById('game'), ctx = cv.getContext('2d');
 const FONT_D = '"Fraunces", Georgia, serif', FONT_B = '"Lora", Georgia, serif';
 for (const f of ['400 20px Fraunces', 'italic 400 20px Fraunces', 'bold 20px Fraunces', 'italic bold 20px Fraunces', '20px Lora', 'italic 20px Lora', 'bold 20px Lora']) try { document.fonts.load(f); } catch (e) {}
-const GAME_VERSION = '1.0.98'; // keep in step with package.json
+const GAME_VERSION = '1.0.99'; // keep in step with package.json
 const W = 1280, H = 800, T = 40, COLS = 32, ROWS = 20, RL = 400, TAU = Math.PI * 2;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -6141,6 +6141,38 @@ const LEVELS = [
       [180, "Carry the lantern to the teal door. The sun-eye sees it and the door opens."],
     ],
     outro: "The lantern went over, Wick went under, and they met in the middle. Well, on the right. Close enough.",
+  },
+  { name: "Second House", sub: "The Ringmaster, backwards, and the trapeze has had coffee.", ambient: 0.55, challenge: true, unlockAt: 118, swing: { reach: 3.5, period: 3.4 },
+    map: [
+      '################################',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............................#',
+      '#..............G...............#',
+      '#.........................SW...#',
+      '#^^^^^^^^^^^^^^^^^###########..#',
+      '##################.............#',
+      '#...o..........................#',
+      '#.......P......................#',
+      '#.......P......................#',
+      '#.......P......................#',
+      '#.E.....P......................#',
+      '#########...=..x...=...#########',
+      '#..............................#',
+      '#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^#',
+      '################################',
+    ],
+    intro: [
+      "Second house. The centre ring again, the other way round, with a faster trapeze. One-tile stones, no net, and a door that only looks one way.",
+    ],
+    hints: [
+      [40, "Wick, hang the lantern on the hook from the left end of the ledge, then both of you down the hole on the right."],
+      [110, "Right to left: gold, dark, gold. Then jump for the door as the lantern swings toward it. Land in the middle of every stone."],
+    ],
+    outro: "Take a bow. Both of you. The narrator is throwing imaginary roses.",
   },
 
 ];

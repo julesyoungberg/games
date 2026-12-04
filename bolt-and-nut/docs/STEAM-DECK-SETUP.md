@@ -36,7 +36,10 @@ You can also force a mode in Steam: game **Properties → Launch Options** → `
 ## The browser version
 `index.html` is the same game as a single web page (works offline). Open it in Chrome or Firefox on any computer. In a browser the graphics card is used automatically; if the browser has hardware acceleration switched off, the game shows a short note on how to turn it on.
 
-## What's in this version (1.22.0)
+## What's in this version (1.23.0)
+New Overtime puzzle Carousel (after Shift 32): four platforms slide front to back over a pit, each at its own speed. Hop across as they line up, then wait on the last one for a clocked laser curtain to rest. 45 in all.
+
+## 1.22.0
 New Overtime puzzle High Flyers (after Shift 32): Bolt rides two clocked rings over a long pit, with an island in the middle that goes away on its own clock, and reels Nut across twice before it does. 44 in all.
 
 ## 1.21.0
@@ -120,6 +123,6 @@ Fixes from playtesting: button presses are never dropped any more (jump, pull an
 
 Also **Overtime**: short, harder bonus puzzles on the title screen. They unlock as you finish shifts.
 
-Toys added since 0.1.0: conveyor belts (some flip direction while their plate or switch is on), switches that Nut flips with a push (they stay on until pushed again), wooden crates that magnets can't move (walk into them to shove them), springs that bounce anything that lands on them, pneumatic tubes that shoot robots and crates to the other end, anchor rings that glide along overhead rails, slippery oil floors, magnet plates on walls that Bolt can cling to, and factory clocks that switch bridges, fans, lasers and gates on and off on the beat (the coloured part of the face is the on part). There are 44 Overtime bonus puzzles.
+Toys added since 0.1.0: conveyor belts (some flip direction while their plate or switch is on), switches that Nut flips with a push (they stay on until pushed again), wooden crates that magnets can't move (walk into them to shove them), springs that bounce anything that lands on them, pneumatic tubes that shoot robots and crates to the other end, anchor rings that glide along overhead rails, slippery oil floors, magnet plates on walls that Bolt can cling to, and factory clocks that switch bridges, fans, lasers and gates on and off on the beat (the coloured part of the face is the on part). There are 45 Overtime bonus puzzles.
 
 Every shift also hides one **golden cog** off the main path (usually needs a boost, a launch, or Nut's rocket). **Choose a shift** shows which ones you've found. Progress saves automatically. **Choose a shift** and **Overtime** on the title screen let you jump to any level at any time, so a lost save never matters. Every shift has been finished start to end by scripted test robots.
