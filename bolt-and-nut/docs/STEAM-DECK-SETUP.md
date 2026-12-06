@@ -36,7 +36,10 @@ You can also force a mode in Steam: game **Properties → Launch Options** → `
 ## The browser version
 `index.html` is the same game as a single web page (works offline). Open it in Chrome or Firefox on any computer. In a browser the graphics card is used automatically; if the browser has hardware acceleration switched off, the game shows a short note on how to turn it on.
 
-## What's in this version (1.24.0)
+## What's in this version (1.24.1)
+Polish: anything wired to a factory clock now flickers for half a second before it changes. Bridges flicker before they vanish or appear, and clock-driven lasers flash a thin warning beam before they come back on.
+
+## 1.24.0
 New Overtime puzzle Paternoster (after Shift 32): three lifts that never stop, each at its own speed. Hop from one to the next as they pass, then step off at the top while a clocked laser rests. 46 in all.
 
 ## 1.23.0

@@ -639,6 +639,10 @@ export class View {
       cm.m.rotation.y = c.pulledBy ? Math.sin(t * 6) * 0.08 : 0;
       if (!this.fancy) { const gy = groundAt(w, c.pos.x, c.pos.z, c.pos.y - 0.5); cm.sh.visible = gy > -50; cm.sh.position.set(c.pos.x, gy + 0.025, c.pos.z); }
     }
+    // clock warning: a clock that is about to change. Things wired to it flicker just before they flip.
+    const CLOCK_WARN = 0.5;
+    const clockFlipSoon = (chs) => !!chs && chs.some(ch => (w.clocks || []).some(c => { if (c.ch !== ch) return false; const per = c.on + c.off, tt = ((w.t + c.ph) % per + per) % per; return tt < c.on ? c.on - tt < CLOCK_WARN : per - tt < CLOCK_WARN; }));
+    const flick = 0.5 + 0.5 * Math.sin(t * 30);
     // dynamic level bits
     for (const d of this.dyn) {
       if (d.kind === 'gate') {
@@ -646,7 +650,7 @@ export class View {
         d.m.scale.set(sx, sy, sz); if (d.m.material.map) d.m.material.map.repeat.set(Math.max(sx, sz) / 2, sy / 1.3); d.m.position.set((g.min.x + g.max.x) / 2, (g.min.y + g.max.y) / 2, (g.min.z + g.max.z) / 2);
         d.stripe.position.y = 0.5 - 0.6 / sy; d.stripe.scale.y = 1 / sy * 1.2;
       } else if (d.kind === 'bridge') {
-        const b = d.o; d.m.material.opacity = 0.1 + 0.8 * b.vis; d.m.material.emissiveIntensity = 0.15 + 0.35 * b.vis + (b.vis < 0.5 ? Math.sin(t * 4) * 0.08 : 0);
+        const b = d.o, soon = clockFlipSoon(b.chs); d.m.material.opacity = (0.1 + 0.8 * b.vis) * (soon && b.on ? 0.55 + 0.45 * flick : 1) + (soon && !b.on ? 0.2 * flick : 0); d.m.material.emissiveIntensity = 0.15 + 0.35 * b.vis + (b.vis < 0.5 ? Math.sin(t * 4) * 0.08 : 0) + (soon ? 0.4 * flick : 0);
       } else if (d.kind === 'mover') {
         const m = d.o; d.m.position.set((m.min.x + m.max.x) / 2, (m.min.y + m.max.y) / 2, (m.min.z + m.max.z) / 2);
       } else if (d.kind === 'plate') {
@@ -689,6 +693,7 @@ export class View {
       const l = lm.l;
       let warn = false;
       if (l.timer && !l.on) { const [onT, offT, ph] = l.timer; const per = onT + offT; const tt = (w.t + (ph || 0)) % per; warn = tt > per - 0.45; }
+      if (!l.on && !warn && l.chs && clockFlipSoon(l.chs)) warn = true; // wired to a clock that is about to rest: the laser is coming back
       const vis = l.on || warn;
       lm.beams.forEach((b, i) => { b.visible = vis; b.scale.set(1, warn && !l.on ? 0.4 : 1 + Math.sin(t * 40 + i) * 0.2, 1); });
       lm.beamMat.opacity = l.on ? 0.85 + Math.sin(t * 50) * 0.1 : 0.35;

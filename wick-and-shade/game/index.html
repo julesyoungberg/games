@@ -29,7 +29,7 @@
 const cv = document.getElementById('game'), ctx = cv.getContext('2d');
 const FONT_D = '"Fraunces", Georgia, serif', FONT_B = '"Lora", Georgia, serif';
 for (const f of ['400 20px Fraunces', 'italic 400 20px Fraunces', 'bold 20px Fraunces', 'italic bold 20px Fraunces', '20px Lora', 'italic 20px Lora', 'bold 20px Lora']) try { document.fonts.load(f); } catch (e) {}
-const GAME_VERSION = '1.1.0'; // keep in step with package.json
+const GAME_VERSION = '1.1.1'; // keep in step with package.json
 const W = 1280, H = 800, T = 40, COLS = 32, ROWS = 20, RL = 400, TAU = Math.PI * 2;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -6309,6 +6309,19 @@ function loadLevel(idx, opts = {}) {
 /* ------------------------------ tiles ------------------------------ */
 function tileAt(tx, ty) { if (tx < 0 || tx >= COLS || ty < 0) return '#'; if (ty >= ROWS) return '.'; return lv.grid[ty][tx]; }
 function isLit(tx, ty) { return tx >= 0 && tx < COLS && ty >= 0 && ty < ROWS && lv.lit[ty * COLS + tx] === 1; }
+// glass warning: while the lantern hangs on a swinging hook, will this tile's light change in the next moment?
+// (only the swinging lantern moves, so look where its hook will be a short while from now)
+const WARN_AHEAD = 0.4;
+function litSoon(tx, ty) {
+  const h = lantern && lantern.hung;
+  if (!h || !h.swing) return isLit(tx, ty);
+  const a = h.amp * Math.sin(TAU * (lv.time + WARN_AHEAD) / h.per + h.ph);
+  const lx = h.px + Math.sin(a) * h.len + 0, ly = h.py + Math.cos(a) * h.len;
+  const dx = (tx + 0.5) * T - lx, dy = (ty + 0.5) * T - ly;
+  if (dx * dx + dy * dy < RL * RL) return true;
+  for (const S of lv.lights) if (S !== lv.light) { const ex = (tx + 0.5) * T - S.x, ey = (ty + 0.5) * T - S.y; if (ex * ex + ey * ey < S.r * S.r) return true; }
+  return false;
+}
 function tileSolid(c, tx, ty) {
   switch (c) {
     case '#': case 'B': case 'v': case 'j': case '<': case '>': case 'k': case 'm': case 'f': case 'i': return true;
@@ -7272,20 +7285,26 @@ function drawDynamicTiles(t) {
       continue;
     }
     if (c === '=') {
+      const flip = isLit(tx, ty) !== litSoon(tx, ty), blink = flip ? 0.45 + 0.4 * Math.abs(Math.sin(lv.time * 22)) : 1;
       if (isLit(tx, ty)) {
+        ctx.globalAlpha = blink;
         ctx.fillStyle = 'rgba(255,206,120,0.82)'; ctx.fillRect(px + 1, py + 1, T - 2, T - 2);
         ctx.fillStyle = 'rgba(255,248,220,0.9)'; ctx.fillRect(px + 1, py + 1, T - 2, 4);
         ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.moveTo(px + 8, py + 30); ctx.lineTo(px + 20, py + 12); ctx.stroke();
+        ctx.globalAlpha = 1;
       } else {
-        ctx.strokeStyle = 'rgba(255,206,120,0.3)'; ctx.setLineDash([4, 5]); ctx.strokeRect(px + 2, py + 2, T - 4, T - 4); ctx.setLineDash([]);
+        ctx.strokeStyle = flip ? 'rgba(255,220,150,0.8)' : 'rgba(255,206,120,0.3)'; ctx.setLineDash([4, 5]); ctx.strokeRect(px + 2, py + 2, T - 4, T - 4); ctx.setLineDash([]);
       }
     } else if (c === 'x') {
+      const flip = isLit(tx, ty) !== litSoon(tx, ty), blink = flip ? 0.45 + 0.4 * Math.abs(Math.sin(lv.time * 22)) : 1;
       if (!isLit(tx, ty)) {
+        ctx.globalAlpha = blink;
         ctx.fillStyle = '#5a2f96'; ctx.fillRect(px + 1, py + 1, T - 2, T - 2);
         ctx.fillStyle = '#9a6cf0'; ctx.fillRect(px + 1, py + 1, T - 2, 4);
         ctx.strokeStyle = 'rgba(20,0,40,0.5)'; ctx.beginPath(); ctx.moveTo(px + 6, py + 12); ctx.lineTo(px + 18, py + 22); ctx.lineTo(px + 30, py + 16); ctx.stroke();
+        ctx.globalAlpha = 1;
       } else {
-        ctx.strokeStyle = 'rgba(170,120,255,0.35)'; ctx.setLineDash([3, 6]); ctx.strokeRect(px + 2, py + 2, T - 4, T - 4); ctx.setLineDash([]);
+        ctx.strokeStyle = flip ? 'rgba(190,150,255,0.85)' : 'rgba(170,120,255,0.35)'; ctx.setLineDash([3, 6]); ctx.strokeRect(px + 2, py + 2, T - 4, T - 4); ctx.setLineDash([]);
         if (Math.random() < 0.02) lv.particles.push({ x: px + rand(4, 36), y: py + rand(4, 36), vx: 0, vy: -20, life: 0.6, max: 0.6, c: '#b89cff', s: 2 });
       }
     } else if (c === 'P' || c === 'Q') {
