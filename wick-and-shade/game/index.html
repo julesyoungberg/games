@@ -29,7 +29,7 @@
 const cv = document.getElementById('game'), ctx = cv.getContext('2d');
 const FONT_D = '"Fraunces", Georgia, serif', FONT_B = '"Lora", Georgia, serif';
 for (const f of ['400 20px Fraunces', 'italic 400 20px Fraunces', 'bold 20px Fraunces', 'italic bold 20px Fraunces', '20px Lora', 'italic 20px Lora', 'bold 20px Lora']) try { document.fonts.load(f); } catch (e) {}
-const GAME_VERSION = '1.1.1'; // keep in step with package.json
+const GAME_VERSION = '1.1.2'; // keep in step with package.json
 const W = 1280, H = 800, T = 40, COLS = 32, ROWS = 20, RL = 400, TAU = Math.PI * 2;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -4819,6 +4819,39 @@ const LEVELS = [
       [170, "Jump up to the dark stones while the lantern swings away, and to the gold one as it comes back. Then up onto the loft."],
     ],
     outro: "Up in the loft, flour on everyone's feet. The narrator is not going to mention the flour.",
+  },
+  { name: "Millrace", sub: "Back down the other side, and the sails have picked up speed.", ambient: 0.55, cont: true, swing: { reach: 3.5, period: 3.6 },
+    map: [
+      '################################',
+      '#................#.............#',
+      '#................#.............#',
+      '#................#.............#',
+      '#................#.............#',
+      '#................#.............#',
+      '#................#.............#',
+      '#..............G.#.............#',
+      '#.........................SW...#',
+      '#................############..#',
+      '#..............................#',
+      '#..............................#',
+      '#E.............................#',
+      '#####..........................#',
+      '#.....xx.......................#',
+      '#.........##...................#',
+      '#..............==..xx..........#',
+      '#......................#########',
+      '#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^#',
+      '################################',
+    ],
+    intro: [
+      "The other side of the mill, over the millrace. Same stones, the other way round, and the wind has got up.",
+    ],
+    hints: [
+      [40, "Wick, hang the lantern on the swinging hook from the end of the ledge, then both of you down the hole on the right."],
+      [100, "The stones climb right to left this time. Watch each one flicker before it comes or goes, and jump as it settles."],
+      [170, "Jump up to the dark stones while the lantern swings away, and to the gold one as it comes back. Then up onto the loft."],
+    ],
+    outro: "Down the far side, up the other. The miller would be proud. The miller is a scarecrow, but still.",
   },
   { name: 'The Last Door', sub: 'Light, shadow, and an uncomfortable amount of teamwork.', ambient: 0.6,
     map: [
